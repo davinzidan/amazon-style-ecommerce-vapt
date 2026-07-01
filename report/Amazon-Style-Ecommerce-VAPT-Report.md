@@ -43,7 +43,6 @@ This report documents an ethical vulnerability assessment and penetration testin
 | F-02 | Publicly reachable `/ftp/` directory | Medium | Confirmed |
 | F-03 | Permissive CORS policy | Low | Confirmed |
 | F-04 | Missing modern browser security headers | Low | Confirmed |
-| F-05 | Scanner-induced application instability | Informational | Observed |
 
 ## Finding Details
 
@@ -62,7 +61,7 @@ User-agent: *
 Disallow: /ftp
 ```
 
-Suggested screenshot: `screenshots/03-robots-txt-discloses-ftp.png`
+![robots.txt discloses ftp path](../screenshots/03-robots-txt-discloses-ftp.png)
 
 **Impact:** Attackers can use disclosed paths to focus manual testing and discovery efforts on areas that may contain sensitive files or unintended directory listings.
 
@@ -83,7 +82,7 @@ HTTP/1.1 200 OK
 Content-Type: text/html; charset=utf-8
 ```
 
-Suggested screenshot: `screenshots/04-ftp-directory-accessible.png`
+![FTP directory listing accessible](../screenshots/04-ftp-directory-accessible.png)
 
 **Impact:** Publicly exposed file areas may leak documents, backups, configuration files, or other internal information.
 
@@ -103,7 +102,7 @@ Suggested screenshot: `screenshots/04-ftp-directory-accessible.png`
 Access-Control-Allow-Origin: *
 ```
 
-Suggested screenshot: `screenshots/05-response-headers-cors.png`
+![Response headers showing permissive CORS](../screenshots/05-response-headers-cors.png)
 
 **Impact:** A permissive CORS policy can increase risk when sensitive API responses are exposed or when authentication/session behavior is misconfigured.
 
@@ -119,35 +118,29 @@ Suggested screenshot: `screenshots/05-response-headers-cors.png`
 
 **Evidence:** Nikto reported missing browser security headers during the local scan.
 
-Suggested screenshot: `screenshots/06-nikto-security-header-findings.png`
+![Nikto missing security header findings](../screenshots/06-nikto-security-header-findings.png)
 
 **Impact:** Missing headers can weaken browser-side protections against clickjacking variants, information leakage, mixed-content risks, and client-side injection impact.
 
 **Recommendation:** Implement a hardened header baseline appropriate for the deployment context, including CSP, Referrer-Policy, Permissions-Policy, and HSTS where HTTPS is used.
 
-### F-05: Scanner-Induced Application Instability
-
-**Severity:** Informational
-
-**Affected Asset:** Local Docker lab container
-
-**Description:** During Nikto testing, the Juice Shop container exited with status `133`. This reinforces that automated scanners can be disruptive and should be rate-limited and scoped carefully, even in test environments.
-
-**Evidence:**
-
-```text
-amazon-style-juice-shop Exited (133)
-```
-
-Suggested screenshot: `screenshots/07-container-exited-after-scan.png`
-
-**Impact:** Aggressive scanning can reduce availability, interfere with test results, or cause noisy operational impact.
-
-**Recommendation:** Use controlled scan windows, rate limits, monitoring, and explicit authorization before running scanners against any non-lab environment.
-
 ## Conclusion
 
 This assessment is intended as a portfolio-safe demonstration of e-commerce VAPT methodology. It avoids unauthorized testing and focuses on reproducible findings in a controlled lab.
+
+## Additional Evidence
+
+### Local Lab Running
+
+![Docker container running](../screenshots/01-docker-container-running.png)
+
+### Application Homepage
+
+![Juice Shop homepage](../screenshots/02-juice-shop-homepage.png)
+
+### Local Nmap Scan
+
+![Nmap local service scan](../screenshots/07-nmap-local-service-scan.png)
 
 ## Appendix: Commands Used
 
